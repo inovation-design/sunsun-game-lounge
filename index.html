@@ -19,6 +19,13 @@
     <div class="eyebrow">PLAY TOGETHER</div>
     <h1>友だちと遊ぶ、<br>オンラインゲームラウンジ。</h1>
     <p>遊びたいゲームを選んで、ルームを作成。ルームコードを共有すれば、すぐに一緒に遊べます。</p>
+    <section class="note" aria-label="共通コイン">
+      <strong>共通コイン</strong>
+      <p id="shared-wallet-balance">ログインすると残高を確認できます。</p>
+      <button id="shared-wallet-login" type="button">Googleでログイン</button>
+      <div id="wallet-auth-controls"></div>
+      <p id="shared-wallet-status" role="status">Googleまたはメール／パスワードで共通アカウントに接続できます。</p>
+    </section>
     <section class="games" id="games" aria-label="ゲーム一覧">
       <a class="card" href="https://inovation-design.github.io/sunsun-blackjack/"><span class="icon" aria-hidden="true">♠</span><h2>ブラックジャック</h2><p>チップを賭けて21を目指す、オンラインテーブルゲーム。</p><span class="action">ゲームを開く　→</span></a>
       <a class="card" href="https://inovation-design.github.io/sunsun-daifugo/"><span class="icon" aria-hidden="true">♦</span><h2>大富豪</h2><p>友だちとの対戦も、一人用プレイも楽しめる定番カードゲーム。</p><span class="action">ゲームを開く　→</span></a>
@@ -27,5 +34,6 @@
     <div class="note">各ゲームでルームを作成し、表示されたコードを一緒に遊ぶ人へ共有してください。ゲームごとのルール・ポイントはそれぞれの画面で確認できます。</div>
   </main>
   <footer><a href="#games">ゲーム一覧</a></footer>
+  <script type="module" src="./wallet-ui.js"></script>
 </body>
 </html>
