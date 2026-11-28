@@ -126,6 +126,28 @@ export function observeSharedBalance(uid, onChange, onError = () => {}) {
   return () => { stopWallet(); stopLedger(); };
 }
 
+export async function readSharedBalanceOnce(uid) {
+  if (!uid) throw new Error('共通アカウントにログインしてください。');
+  const [walletSnapshot, ledgerSnapshot] = await Promise.all([
+    get(ref(db, `wallets/${uid}`)),
+    get(ref(db, `walletTransactions/${uid}`)),
+  ]);
+  let total = Number(walletSnapshot.val()?.balance) || 0;
+  ledgerSnapshot.forEach((entry) => { total += Number(entry.child('amount').val()) || 0; });
+  if (!Number.isSafeInteger(total)) throw new Error('共通残高を読み取れませんでした。');
+  return total;
+}
+
+export function observeSharedTransactions(uid, onChange, onError = () => {}) {
+  if (!uid) throw new Error('共通アカウントにログインしてください。');
+  return onValue(ref(db, `walletTransactions/${uid}`), (snapshot) => {
+    const transactions = [];
+    snapshot.forEach((child) => transactions.push({ id: child.key, ...child.val() }));
+    transactions.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    onChange(transactions);
+  }, onError);
+}
+
 export function recordSharedAward(uid, transactionId, amount, game, details = {}) {
   if (!uid || !/^[A-Za-z0-9_-]{1,180}$/.test(transactionId)) throw new Error('ポイント取引情報が不正です。');
   if (!Number.isSafeInteger(amount) || amount === 0) throw new Error('ポイント額が不正です。');
