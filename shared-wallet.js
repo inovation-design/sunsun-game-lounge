@@ -150,7 +150,7 @@ export function observeSharedTransactions(uid, onChange, onError = () => {}) {
 
 export function recordSharedAward(uid, transactionId, amount, game, details = {}) {
   if (!uid || !/^[A-Za-z0-9_-]{1,180}$/.test(transactionId)) throw new Error('ポイント取引情報が不正です。');
-  if (!Number.isSafeInteger(amount) || amount === 0) throw new Error('ポイント額が不正です。');
+  if (!Number.isSafeInteger(amount) || (amount === 0 && game !== 'roulette')) throw new Error('ポイント額が不正です。');
   return runTransaction(ref(db, `walletTransactions/${uid}/${transactionId}`), (current) => current || {
     amount, game, details, currency: 'JPY', createdAt: Date.now(),
   }, undefined, false);

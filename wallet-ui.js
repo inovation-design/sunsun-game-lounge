@@ -3,7 +3,7 @@ const balanceEl = document.getElementById('shared-wallet-balance');
 const statusEl = document.getElementById('shared-wallet-status');
 const loginButton = document.getElementById('shared-wallet-login');
 const report = document.getElementById('wallet-game-report');
-const games = { blackjack: 'ブラックジャック', daifugo: '大富豪', poker: 'ポーカー' };
+const games = { blackjack: 'ブラックジャック', daifugo: '大富豪', poker: 'ポーカー', roulette: 'ルーレット' };
 const selectedGame = new URLSearchParams(location.search).get('game');
 const yen = (value) => `${Math.round(value).toLocaleString('ja-JP')}円`;
 let stopBalance, stopTransactions;
@@ -45,3 +45,4 @@ loginButton.addEventListener('click', async () => {
   try { await signInToSharedAccount(); statusEl.textContent = 'Googleアカウントに接続しました。'; }
   catch (e) { statusEl.textContent = e.code === 'auth/operation-not-allowed' ? 'Firebase ConsoleでGoogleログインを有効にしてください。' : e.code === 'auth/unauthorized-domain' ? 'このドメインをFirebase Authenticationの承認済みドメインに追加してください。' : e.message; }
 });
+
